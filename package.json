@@ -1,0 +1,14 @@
+{
+  "name": "cardekho-dream-car-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack car recommendation platform for confused buyers.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node test/smoke.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

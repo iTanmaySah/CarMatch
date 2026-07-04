@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dream Car Guide</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">CarDekho Assignment MVP</p>
+        <h1>From confused browsing to a defensible car shortlist.</h1>
+        <p class="hero-copy">
+          This platform asks a few grounded questions, scores cars against your tradeoffs, explains the shortlist, and lets you compare finalists without spreadsheet fatigue.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-form">
+          <div class="panel-title-row">
+            <h2>Buyer Intent</h2>
+            <span id="matchCount" class="pill muted">Waiting for inputs</span>
+          </div>
+
+          <form id="preferencesForm" class="preferences-grid">
+            <label>
+              Budget (Rs lakh)
+              <input type="range" id="budgetLakh" name="budgetLakh" min="6" max="40" value="12" />
+              <span id="budgetValue" class="field-value">Rs 12.0 lakh</span>
+            </label>
+
+            <label>
+              Preferred body style
+              <select name="bodyStyle">
+                <option value="any">No strong preference</option>
+                <option value="hatchback">Hatchback</option>
+                <option value="sedan">Sedan</option>
+                <option value="suv">SUV</option>
+                <option value="mpv">MPV</option>
+              </select>
+            </label>
+
+            <label>
+              Fuel preference
+              <select name="fuel">
+                <option value="any">Open to any</option>
+                <option value="petrol">Petrol</option>
+                <option value="diesel">Diesel</option>
+                <option value="cng">CNG</option>
+                <option value="hybrid">Hybrid</option>
+              </select>
+            </label>
+
+            <label>
+              Transmission
+              <select name="transmission">
+                <option value="any">Any</option>
+                <option value="manual">Manual</option>
+                <option value="automatic">Automatic</option>
+              </select>
+            </label>
+
+            <label>
+              Family size
+              <select name="familySize">
+                <option value="2">1-2 people</option>
+                <option value="4">3-4 people</option>
+                <option value="5" selected>5 people</option>
+                <option value="6">6 people</option>
+                <option value="7">7+ people</option>
+              </select>
+            </label>
+
+            <label>
+              Top priority
+              <select name="priority">
+                <option value="safety">Safety</option>
+                <option value="mileage">Mileage</option>
+                <option value="comfort">Comfort</option>
+                <option value="features">Features</option>
+                <option value="value" selected>Value for money</option>
+              </select>
+            </label>
+
+            <label>
+              Primary use case
+              <select name="useCase">
+                <option value="mixed" selected>Mixed usage</option>
+                <option value="city">Mostly city</option>
+                <option value="highway">Mostly highway</option>
+              </select>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" name="mustHaveSafety" />
+              I only want cars with the strongest safety case
+            </label>
+
+            <button class="primary-button" type="submit">Generate shortlist</button>
+          </form>
+        </section>
+
+        <section class="panel panel-results">
+          <div class="panel-title-row">
+            <h2>Recommended Shortlist</h2>
+            <span id="statusPill" class="pill">No shortlist yet</span>
+          </div>
+          <p id="narrative" class="narrative">Answer the buyer intent questions to generate a shortlist with tradeoff explanations.</p>
+          <div id="shortlist" class="cards"></div>
+          <div id="alternatives" class="alternatives"></div>
+        </section>
+
+        <section class="panel panel-compare">
+          <div class="panel-title-row">
+            <h2>Shortlist Workspace</h2>
+            <span class="pill accent">Persistent</span>
+          </div>
+          <p class="narrative">Save finalists, add notes, and compare up to three cars side by side.</p>
+          <div id="savedShortlist" class="saved-list"></div>
+          <button id="compareButton" class="secondary-button" type="button">Compare saved cars</button>
+          <div id="comparisonTable" class="comparison-table"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="recommendationCardTemplate">
+      <article class="car-card">
+        <div class="score-badge"></div>
+        <h3></h3>
+        <p class="subhead"></p>
+        <div class="stats"></div>
+        <p class="review-summary"></p>
+        <div class="reason-block"></div>
+        <div class="concern-block"></div>
+        <div class="card-actions">
+          <input class="note-input" type="text" maxlength="240" placeholder="Why is this on your shortlist?" />
+          <button class="save-button" type="button">Save to shortlist</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
